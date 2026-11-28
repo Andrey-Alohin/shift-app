@@ -9,8 +9,8 @@ export const getMe = async (token: string): Promise<PopulatedUser> => {
 };
 
 export const getUsersByGroup = async (token: string): Promise<User[]> => {
-  const { data } = await baseApi.get<ApiResponse<User[]>>("/users/", {
-    headers: { Authorization: `Baerer ${token}` },
+  const { data } = await baseApi.get<ApiResponse<User[]>>("/users", {
+    headers: { Authorization: `Bearer ${token}` },
   });
   return data.data;
 };

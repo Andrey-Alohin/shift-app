@@ -13,7 +13,7 @@ import { ScheduleEditor } from "@/widgets/schedule-editor/ui/ScheduleEditor";
 import { Role } from "@/shared/api";
 import ScheduleToolBar from "@/widgets/schedule-toolbar/ui/ScheduleToolBar";
 import { ViewModeSwitcher } from "@/features/Week/ViewModeSwitcher";
-import { getUsersByGroup } from "@/shared/api/users";
+import { getServerUsersByGroup } from "@/entities/user/api/getServerUsersByGroup";
 
 interface PageProps {
   params: Promise<{ currentMonday: string }>;
@@ -42,7 +42,7 @@ export default async function Schedule({ params, searchParams }: PageProps) {
     getServerSchedule(mondayStr),
   ]);
   const isManager = currentUser.role === Role.Manager;
-  const [groups, groupUsers] = await Promise.all([getUsersByGroup]);
+  const [groupUsers] = await Promise.all([getServerUsersByGroup()]);
   return (
     <main>
       <header>
