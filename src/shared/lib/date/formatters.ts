@@ -1,19 +1,21 @@
+const APP_TIMEZONE = "Europe/Kyiv";
+
 const formatterToKiyvDate = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Europe/Kyiv",
+  timeZone: APP_TIMEZONE,
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
 });
 
 const formatterToKiyvTime = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Europe/Kyiv",
+  timeZone: APP_TIMEZONE,
   hour: "2-digit",
   minute: "2-digit",
   hour12: false,
 });
 
 const formatterToKiyvDateShort = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Europe/Kyiv",
+  timeZone: APP_TIMEZONE,
   day: "2-digit",
   month: "2-digit",
 });
