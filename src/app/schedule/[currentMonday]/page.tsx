@@ -14,6 +14,7 @@ import { Role } from "@/shared/api";
 import ScheduleToolBar from "@/widgets/schedule-toolbar/ui/ScheduleToolBar";
 import { ViewModeSwitcher } from "@/features/Week/ViewModeSwitcher";
 import { getServerUsersByGroup } from "@/entities/user/api/getServerUsersByGroup";
+import { mockRawSchedule, mockWeekBounds } from "../mockData";
 
 interface PageProps {
   params: Promise<{ currentMonday: string }>;
@@ -43,6 +44,7 @@ export default async function Schedule({ params, searchParams }: PageProps) {
   ]);
   const isManager = currentUser.role === Role.Manager;
   const [groupUsers] = await Promise.all([getServerUsersByGroup()]);
+  const shifts = mockRawSchedule;
   return (
     <main>
       <header>
@@ -55,13 +57,13 @@ export default async function Schedule({ params, searchParams }: PageProps) {
           view={view}
           activeDay={activeDay}
           currentUser={currentUser}
-          backendData={backendData}
+          backendData={{ shifts, weekBounds: mockWeekBounds }}
         />
       ) : (
         <ScheduleViewer
           currentUser={currentUser}
-          shifts={backendData.shifts}
-          weekBounds={backendData.weekBounds}
+          shifts={shifts}
+          weekBounds={mockweekBounds}
           view={view}
           activeDay={activeDay}
         />
