@@ -198,7 +198,7 @@ export default function useShiftFormModel({
           startAt: createKiyvTimeZoneDate(baseDate, "09:00").toISOString(),
           endAt: createKiyvTimeZoneDate(baseDate, "18:00").toISOString(),
         };
-
+    console.log(createKiyvTimeZoneDate(baseDate, startAt).timeZone);
     const originGroup = groups.find((g) => g._id === userObj.groupId);
     const targetGroupId =
       isWork && values.actualGroupId ? values.actualGroupId : userObj.groupId;
