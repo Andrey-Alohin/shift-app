@@ -2,7 +2,7 @@ import * as Yup from "yup";
 import { FormFieldConfig } from "@/components/Form/FormFieldConfig";
 import { Group, ShiftType, User } from "@/shared/api";
 import { SHIFT_TYPE_OPTIONS } from "@/shared/config/shiftTypes";
-import { formatToKiyvDate } from "@/shared/lib/date";
+import { createKiyvTimeZoneDate, formatToKiyvDate } from "@/shared/lib/date";
 import {
   Operation,
   OperationShift,
@@ -51,14 +51,14 @@ export const validationSchema = Yup.object({
   }),
 });
 
-const buildShiftTimestamps = (date: string) => {
-  const datePart = date.slice(0, 10);
-  const baseDate = new Date(datePart);
-  if (!isNaN(baseDate.getTime())) {
-    return (time: string) => new Date(`${datePart}T${time}:00`).toISOString();
-  }
-  throw new Error("Date is not valid, try again");
-};
+// const buildShiftTimestamps = (date: string) => {
+//   const datePart = date.slice(0, 10);
+//   const baseDate = new Date(datePart);
+//   if (!isNaN(baseDate.getTime())) {
+//     return (time: string) => new Date(`${datePart}T${time}:00`).toISOString();
+//   }
+//   throw new Error("Date is not valid, try again");
+// };
 
 const DEFAULT_VALUES: ShiftFormValues = {
   user: "",
@@ -186,10 +186,18 @@ export default function useShiftFormModel({
 
     const isWork = values.type === ShiftType.Work;
 
-    const buildTime = buildShiftTimestamps(baseDate);
     const { startAt, endAt } = isWork
-      ? { startAt: buildTime(values.startAt), endAt: buildTime(values.endAt) }
-      : { startAt: buildTime("09:00"), endAt: buildTime("18:00") };
+      ? {
+          startAt: createKiyvTimeZoneDate(
+            baseDate,
+            values.startAt,
+          ).toISOString(),
+          endAt: createKiyvTimeZoneDate(baseDate, values.endAt).toISOString(),
+        }
+      : {
+          startAt: createKiyvTimeZoneDate(baseDate, "09:00").toISOString(),
+          endAt: createKiyvTimeZoneDate(baseDate, "18:00").toISOString(),
+        };
 
     const originGroup = groups.find((g) => g._id === userObj.groupId);
     const targetGroupId =

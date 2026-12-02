@@ -1,3 +1,5 @@
+import { TZDate } from "@date-fns/tz";
+
 const APP_TIMEZONE = "Europe/Kyiv";
 
 const formatterToKiyvDate = new Intl.DateTimeFormat("en-CA", {
@@ -28,3 +30,9 @@ export const formatToKiyvTime = (isoString: Date | string) =>
 
 export const formatToKiyvDateShort = (isoString: Date | string) =>
   formatterToKiyvDateShort.format(new Date(isoString));
+
+const createSetTimeZoneDate =
+  (timezone: string) => (date: string, time: string) =>
+    new TZDate(`${date}T${time}`, timezone);
+
+export const createKiyvTimeZoneDate = createSetTimeZoneDate(APP_TIMEZONE);
