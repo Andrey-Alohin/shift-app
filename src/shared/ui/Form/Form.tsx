@@ -1,7 +1,7 @@
 import { Formik, Form, FormikHelpers } from "formik";
 import type { AnyObjectSchema } from "yup";
 import { FormFieldConfig } from "./FormFieldConfig";
-import FormFieldAdapter from "../FormFieldAdapter";
+import FormFieldAdapter from "./FormFieldAdapter";
 import { ReactNode } from "react";
 import { Button } from "../Button";
 
@@ -14,7 +14,7 @@ interface IDynamicFormProps<TValues extends Record<string, unknown>> {
   children?: ReactNode;
 }
 
-export default function DynamicForm<TValues extends Record<string, unknown>>(
+export function DynamicForm<TValues extends Record<string, unknown>>(
   props: IDynamicFormProps<TValues>,
 ) {
   const {
@@ -35,7 +35,7 @@ export default function DynamicForm<TValues extends Record<string, unknown>>(
         onSubmit={onSubmit}
         enableReinitialize
       >
-        {() => (
+        {({ isSubmitting }) => (
           <Form className="grid">
             {fields.map((fieldConfig) => (
               <FormFieldAdapter
@@ -44,7 +44,11 @@ export default function DynamicForm<TValues extends Record<string, unknown>>(
               />
             ))}
 
-            <Button type="submit" className="mt-4 w-full">
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="mt-4 w-full"
+            >
               {submitLabel}
             </Button>
           </Form>
