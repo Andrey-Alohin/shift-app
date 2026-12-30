@@ -3,13 +3,14 @@ import type { AnyObjectSchema } from "yup";
 import { FormFieldConfig } from "./FormFieldConfig";
 import FormFieldAdapter from "../FormFieldAdapter";
 import { ReactNode } from "react";
+import { Button } from "../Button";
 
 interface IDynamicFormProps<TValues extends Record<string, unknown>> {
   initialValues: TValues;
   fields: FormFieldConfig<TValues>[];
   validationSchema: AnyObjectSchema;
   onSubmit: (values: TValues, actions: FormikHelpers<TValues>) => void;
-  submitLabel?: string;
+  submitLabel: string;
   children?: ReactNode;
 }
 
@@ -24,8 +25,6 @@ export default function DynamicForm<TValues extends Record<string, unknown>>(
     submitLabel,
     children,
   } = props;
-
-  console.log(initialValues, onSubmit);
 
   return (
     <div className="w-full max-w-sm space-y-8">
@@ -45,12 +44,9 @@ export default function DynamicForm<TValues extends Record<string, unknown>>(
               />
             ))}
 
-            <button
-              type="submit"
-              className="mt-4 w-full flex items-center justify-center gap-2 bg-primary text-white py-3 rounded-xl font-semibold text-sm hover:bg-primary/85 active:scale-[0.99] transition-all disabled:opacity-60"
-            >
+            <Button type="submit" className="mt-4 w-full">
               {submitLabel}
-            </button>
+            </Button>
           </Form>
         )}
       </Formik>
