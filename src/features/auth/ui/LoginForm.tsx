@@ -9,7 +9,7 @@ export function LoginForm() {
   const { initialValues, fields, validationSchema, handleLoginSubmit } =
     useLoginModel(router);
   return (
-    <div className="m-auto my-auto flex grow justify-center items-center">
+    <div className="flex grow justify-center items-center">
       <DynamicForm
         initialValues={initialValues}
         fields={fields}
