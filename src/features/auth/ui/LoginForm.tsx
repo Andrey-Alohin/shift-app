@@ -1,6 +1,6 @@
 "use client";
 
-import DynamicForm from "@/components/Form/Form";
+import DynamicForm from "@/components/form/Form";
 import { useLoginModel } from "../model/login";
 import { useRouter } from "next/navigation";
 

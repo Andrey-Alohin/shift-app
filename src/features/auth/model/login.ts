@@ -1,4 +1,4 @@
-import { FormFieldConfig } from "@/components/Form/FormFieldConfig";
+import { FormFieldConfig } from "@/components/form/FormFieldConfig";
 import axios from "axios";
 import { FormikHelpers } from "formik";
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";

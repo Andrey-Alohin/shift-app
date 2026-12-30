@@ -1,7 +1,7 @@
 import { useField, useFormikContext } from "formik";
-import { FormFieldConfig } from "./Form/FormFieldConfig";
+import { FormFieldConfig } from "./form/FormFieldConfig";
 import Input from "@/shared/ui/Input";
-import TimeRangeField from "./TimeRangeField/TimeRangeField";
+import TimeRangeField from "./timerange-field/TimeRangeField";
 import { cn } from "@/shared/utils";
 
 interface FormFieldAdapterProps<TValues extends Record<string, unknown>> {

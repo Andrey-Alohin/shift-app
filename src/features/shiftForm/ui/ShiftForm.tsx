@@ -1,4 +1,4 @@
-import DynamicForm from "@/components/Form/Form";
+import DynamicForm from "@/components/form/Form";
 import useShiftFormModel from "../shiftFormModel";
 import { Group, User } from "@/shared/api";
 import { ClipShift } from "@/widgets/schedule-editor/model/useScheduleEditor";

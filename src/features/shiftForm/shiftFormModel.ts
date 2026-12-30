@@ -1,5 +1,5 @@
 import * as Yup from "yup";
-import { FormFieldConfig } from "@/components/Form/FormFieldConfig";
+import { FormFieldConfig } from "@/components/form/FormFieldConfig";
 import { Group, ShiftType, User } from "@/shared/api";
 import { SHIFT_TYPE_OPTIONS } from "@/shared/config/shiftTypes";
 import { createKiyvTimeZoneDate, formatToKiyvDate } from "@/shared/lib/date";

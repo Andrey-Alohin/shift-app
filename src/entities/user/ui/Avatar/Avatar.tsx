@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ComponentPropsWithRef } from "react";
-import getInitials from "./getInitaials";
+import getInitials from "./getInitials";
 
 interface AvatarProps extends ComponentPropsWithRef<"div"> {
   src?: string;

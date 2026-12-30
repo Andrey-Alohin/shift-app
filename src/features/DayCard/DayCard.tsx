@@ -1,4 +1,4 @@
-import ShiftCard from "@/entities/shift/ui/ShifCard";
+import ShiftCard from "@/entities/shift/ui/ShiftCard";
 import { splitShiftByList } from "@/entities/weekScheudle/lib/splitShiftsByList";
 import { cn } from "@/shared/utils";
 import { NormalizedDay } from "@/shared/utils/normalizeAndGroupWeekSchedule";
